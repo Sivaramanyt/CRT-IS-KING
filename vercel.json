@@ -1,4 +1,6 @@
 {
-  "cleanUrls": true,
-  "outputDirectory": "web"
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "web",
+  "cleanUrls": true
 }
