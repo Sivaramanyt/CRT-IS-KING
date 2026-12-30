@@ -2,8 +2,8 @@
 
 Free CRT + TBS crypto strategy system for **Delta Exchange India** (4H range → 15m entry).
 
-## Coins Tracked
-`BTCUSD`, `XRPUSD`, `XAUTUSD`, `SUIUSD`, `ADAUSD`, `TRXUSD`, `DOTUSD`, `MEMEUSD`
+## Coins Tracked (5)
+`XRPUSD`, `XAUTUSD`, `BTCUSD`, `DOGEUSD`, `LINKUSD`
 
 ## Confirmed Strategy Rules
 1. **4H CRT Candle**: Body bigger than both wicks combined **AND** candle range bigger than the average of the last 10 candles (cuts weak/small candles).
