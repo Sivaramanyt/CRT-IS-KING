@@ -291,6 +291,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_OPTIONS(self):
         self._send_json({"ok": True})
 
+    def do_HEAD(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
     def do_GET(self):
         path = self.path.split("?")[0]
         if path == "/health":

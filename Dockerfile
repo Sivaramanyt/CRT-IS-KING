@@ -16,4 +16,4 @@ ENV PORT=8000
 
 EXPOSE 8000
 
-CMD ["python3", "-m", "bot.server"]
+CMD ["/usr/local/bin/python3", "-m", "bot.server"]
