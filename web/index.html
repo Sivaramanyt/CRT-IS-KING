@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRT IS KING — Delta Exchange India Portfolio</title>
+  <meta name="description" content="Mobile-first CRT + TBS crypto trading portfolio and live Delta Exchange India scanner." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="logo">CRT</div>
+          <div>
+            <h1>CRT IS KING</h1>
+            <p>Delta Exchange India · 4H → 15m</p>
+          </div>
+        </div>
+        <span id="status-chip" class="status-chip">Offline / Demo</span>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="portfolio">Portfolio</button>
+        <button class="tab-btn" data-tab="watchlist">Watchlist (5)</button>
+        <button class="tab-btn" data-tab="chart">4H Chart</button>
+        <button class="tab-btn" data-tab="history">Trade History</button>
+        <button class="tab-btn" data-tab="setup">Connect</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- PORTFOLIO -->
+    <section id="panel-portfolio" class="panel active">
+      <div class="banner">
+        <span id="data-source-label"><strong>Waiting for Koyeb URL</strong> — open Connect tab to link your live bot.</span>
+        <span id="last-scan-label" class="mono">—</span>
+      </div>
+
+      <div class="card">
+        <div class="hero-row">
+          <div>
+            <p class="card-title" style="margin-bottom:4px">Net Return (30 Days)</p>
+            <div class="hero-val mono pos" id="kpi-net-r">+0.00R</div>
+            <p style="margin:4px 0 0;font-size:12px;color:var(--muted)" id="kpi-sub">At $20 risk/trade = $0.00</p>
+          </div>
+          <span class="badge badge-open mono" id="kpi-open-badge">0 Open</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="equityCanvas" height="190"></canvas>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box"><p class="lbl">Total Trades</p><p class="val mono" id="kpi-total">0</p><p class="sub mono" id="kpi-today">0 today</p></div>
+        <div class="kpi-box"><p class="lbl">Wins (Profit)</p><p class="val mono pos" id="kpi-wins">0</p><p class="sub mono" id="kpi-wr">0% excl. BE</p></div>
+        <div class="kpi-box"><p class="lbl">Losses</p><p class="val mono neg" id="kpi-losses">0</p><p class="sub mono">-1.00R each</p></div>
+        <div class="kpi-box"><p class="lbl">Breakeven (BE)</p><p class="val mono warn" id="kpi-be">0</p><p class="sub mono">Saved at TP1</p></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h2 class="card-title" style="margin:0">Outcome Breakdown</h2>
+          <span class="mono" style="font-size:13px;font-weight:700" id="kpi-winbe">0% Win + BE</span>
+        </div>
+        <div class="stack-bar">
+          <div id="bar-win" style="background:var(--green);width:0%"></div>
+          <div id="bar-be" style="background:var(--amber);width:0%"></div>
+          <div id="bar-loss" style="background:var(--red);width:0%"></div>
+        </div>
+        <div class="legend mono">
+          <span><span class="dot" style="background:var(--green)"></span><span id="lbl-win">Win 0</span></span>
+          <span><span class="dot" style="background:var(--amber)"></span><span id="lbl-be">BE 0</span></span>
+          <span><span class="dot" style="background:var(--red)"></span><span id="lbl-loss">Loss 0</span></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Net R by Coin</h2>
+        <div id="coin-perf-list"></div>
+      </div>
+    </section>
+
+    <!-- WATCHLIST -->
+    <section id="panel-watchlist" class="panel">
+      <div class="pills" id="sig-pills">
+        <button class="pill active" data-filter="ALL">All (5)</button>
+        <button class="pill" data-filter="BUY">BUY Sweep</button>
+        <button class="pill" data-filter="SELL">SELL Sweep</button>
+      </div>
+      <div class="signal-grid" id="scanner-grid"></div>
+    </section>
+
+    <!-- CHART -->
+    <section id="panel-chart" class="panel">
+      <div class="pills" id="chart-coin-pills"></div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+          <div>
+            <strong id="chart-symbol" class="mono" style="font-size:16px">BTCUSD · 4H</strong>
+            <span id="chart-badge" class="badge badge-sell" style="margin-left:6px">SELL</span>
+          </div>
+          <label style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer">
+            <input type="checkbox" id="toggle-sl" checked /> Show Sweep SL
+          </label>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="candleCanvas" height="265"></canvas>
+          <div id="candle-tooltip" class="tooltip-bar mono">Tap or hover any candle to inspect OHLC</div>
+        </div>
+        <div class="level-grid mono">
+          <div class="level-box"><div class="lbl">CRT High</div><div class="val" id="lvl-high">-</div></div>
+          <div class="level-box"><div class="lbl">50% (TP1)</div><div class="val info" id="lvl-mid">-</div></div>
+          <div class="level-box"><div class="lbl">CRT Low</div><div class="val" id="lvl-low">-</div></div>
+          <div class="level-box"><div class="lbl">Sweep SL</div><div class="val neg" id="lvl-sweep">-</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="panel-history" class="panel">
+      <div class="pills" id="hist-pills">
+        <button class="pill active" data-status="ALL">All</button>
+        <button class="pill" data-status="WIN">Win</button>
+        <button class="pill" data-status="LOSS">Loss</button>
+        <button class="pill" data-status="BE">Breakeven</button>
+        <button class="pill" data-status="OPEN">Open</button>
+      </div>
+      <div id="history-list"></div>
+    </section>
+
+    <!-- CONNECT -->
+    <section id="panel-setup" class="panel">
+      <div class="card">
+        <h2 class="card-title">Link Your Koyeb Bot URL</h2>
+        <p style="margin:0;color:var(--muted);font-size:13px">
+          Paste your free Koyeb URL (example: <span class="mono">https://crt-is-king-xxx.koyeb.app</span>) to view live Delta Exchange India trades, charts, wins, losses, and breakeven counts automatically.
+        </p>
+        <div class="connect-row">
+          <input id="api-input" class="input mono" type="url" placeholder="https://your-app.koyeb.app" />
+          <button id="save-api-btn" class="btn">Connect Live</button>
+        </div>
+        <p id="connect-msg" style="margin:8px 0 0;font-size:12px;color:var(--muted)"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
